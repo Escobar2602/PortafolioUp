@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-flotar: flotar 6s ease-in-out infinite;
+  --animate-anillo: spin 18s linear infinite;
+  --animate-entrar: entrar 0.9s ease-out both;
+
+  --animate-desplazar: desplazar 35s linear infinite;
+
+  @keyframes desplazar {
+    to { transform: translateX(-100%); }
+  }
+  @keyframes flotar {
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(32px); }
+  }
+}
+
+.aparecer { opacity: 0; }
+.aparecer.visible {
+  opacity: 1;
+  animation: entrar 0.8s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .aparecer { opacity: 1; }
+}
